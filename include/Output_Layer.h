@@ -6,7 +6,7 @@ private:
     std::unique_ptr<Tensor> _error;
     float _loss = 0.0f;
     auto ReturnLossFunction() -> float (*)(const float*, float*, int, int);
-    int _batchesInIteration = 1;
+    int _batchesInIteration = 0;
 public:
     Output_Layer(Dimensions dimensions, Activation_Function af);
     ~Output_Layer() = default;

@@ -13,7 +13,6 @@ class Activation_Function(Enum):
     Relu = 2
     Leaky_Relu = 3
     Relu_Conv = 4
-    Tanh = 5
     SoftMax = 6
     Maxpool = 7
     Flatten = 8

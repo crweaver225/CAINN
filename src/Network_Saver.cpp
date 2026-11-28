@@ -28,6 +28,7 @@ void Network_Saver::SaveNetwork(Neural_Network *neural_network, std::string &pat
        
         } else if (dynamic_cast<Output_Layer*>(x) != nullptr) {
             network_layers.push_back(3);
+            bias.push_back(std::vector<float>(x->_bias.get(), x->_bias.get() + x->_dimensions.columns));
             Dimensions weight_shape = x->_weights->dimensions();
             weights.push_back(std::vector<float>(x->_weights.get()->ReturnData() , x->_weights.get()->ReturnData() + (weight_shape.rows * weight_shape.columns)));
             dimensions.push_back(x->_dimensions.vector());
@@ -132,7 +133,9 @@ void Network_Saver::LoadNetwork(Neural_Network *neural_network, std::string &pat
             neural_network->_neuralLayers[layer].get()->_weights.get()->SetData(weights[weight_index].data());
             weight_index++;
         } else if (network_layers[layer] == 3) {
+            neural_network->_neuralLayers[layer].get()->SetBias(bias[bias_index].data());
             neural_network->_neuralLayers[layer].get()->_weights.get()->SetData(weights[weight_index].data());
+            bias_index++;
             weight_index++;
         } else if (network_layers[layer] == 4) {
             neural_network->_neuralLayers[layer].get()->_weights.get()->SetData(weights[weight_index].data());

@@ -235,7 +235,7 @@ void Tensor::UpdateGradients(const Tensor &gradient, const Tensor &weights) {
 
 void Tensor::UpdateWeightsInner(const Tensor &gradient, const Tensor &output, const int d, const int n_d, AdamState &adamState) {
 
-    const size_t gradient_dimensions = output._dimensions;
+    const size_t gradient_dimensions = output._activeDimensions;
 
     size_t gradient_index = d * gradient._columns * gradient._rows;
     size_t output_index = d * output._columns * output._rows;

@@ -25,11 +25,13 @@ void Output_Layer::Training(bool train) {
         BuildGradient();
         _output->optimizeForTraining();
         _adamState.emplace(_weights->NumberOfElements());
+        _adamStateBias.emplace(_dimensions.columns);
     } else {
         _error.reset();
         _gradient.reset();
         _output->optimizeForInference();
         _adamState.reset();
+        _adamStateBias.reset();
     }
 }
 
@@ -39,7 +41,7 @@ void Output_Layer::SetLossFunction(Loss loss) {
 
 void Output_Layer::ResetLoss() {
     this->_loss = 0.0f;
-    this->_batchesInIteration = 1;
+    this->_batchesInIteration = 0;
 }
 
 float Output_Layer::ReturnLoss() const {
@@ -113,6 +115,41 @@ void Output_Layer::PrintError() {
 Tensor* Output_Layer::Backpropogate(Tensor* gradient) {
 
     gradient->ApplyDerivative(*_output, ReturnActivationFunctionDerivative());
+
+    const float *gradient_data = gradient->ReturnData();
+    int active_dim = _output->ReturnActiveDimension();
+    int num_outputs = _dimensions.columns;
+
+    AdamState& biasAdam = _adamStateBias.value();
+
+    for (int col = 0; col < num_outputs; col++) {
+        float sum = 0.0f;
+        for (int d = 0; d < active_dim; d++) {
+            sum += gradient_data[d * num_outputs + col];
+        }
+        biasAdam.gradientAccumulation[col] += sum / active_dim;
+    }
+
+    biasAdam.t++;
+
+    const float bias_correction1 = 1.0f - std::pow(biasAdam.beta1, biasAdam.t);
+    const float bias_correction2 = 1.0f - std::pow(biasAdam.beta2, biasAdam.t);
+
+    for (int col = 0; col < num_outputs; col++) {
+        const float g = biasAdam.gradientAccumulation[col];
+
+        biasAdam.m[col] = biasAdam.beta1 * biasAdam.m[col] + (1.0f - biasAdam.beta1) * g;
+        biasAdam.v[col] = biasAdam.beta2 * biasAdam.v[col] + (1.0f - biasAdam.beta2) * g * g;
+
+        const float m_hat = biasAdam.m[col] / bias_correction1;
+        const float v_hat = biasAdam.v[col] / bias_correction2;
+
+        _bias.get()[col] += Tensor::_learningRate * m_hat / (std::sqrt(v_hat) + biasAdam.epsilon);
+
+        biasAdam.gradientAccumulation[col] = 0.0f;
+    }
+    
+    // update weights
     _gradient->UpdateGradients(*gradient, *_weights);
     _weights->UpdateWeights(*gradient, *_input, _adamState.value());
 

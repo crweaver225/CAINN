@@ -84,7 +84,7 @@ void Activation_Functions::relu_d(float* output, float* derivative, int size) {
 
 void Activation_Functions::leaky_relu_d(float* output, float* derivative, int size) {
     for (int i = 0; i < size; i++) {
-       derivative[i] *= ((output[i] > 0.0f) ? 1.0f : 0.001f);
+       derivative[i] *= ((output[i] > 0.0f) ? 1.0f : 0.01f);
     }
 }
 

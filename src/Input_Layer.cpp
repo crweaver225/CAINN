@@ -28,6 +28,7 @@ Tensor const* Input_layer::AddInputInBatches(const int dimensions, float **input
            _inputArray.get()[(i * input_size) + k] = input[i][k];
        }
    }
+    _output.get()->SetActiveDimension(dimensions);
     _output.get()->SetData(_inputArray.get());
     return _output.get();
 }
