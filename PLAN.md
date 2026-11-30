@@ -70,7 +70,7 @@ writing one early, even a rough version.
       (`(f(x+h) - f(x-h)) / 2h`) for inputs, weights and biases
 - [ ] Per-layer reference tests against hand-computed or NumPy results: FC, conv (strides 1 and 2,
       several channel counts), maxpool (square and non-square), dropout (mask and scaling),
-      flatten, embedding, softmax + cross-entropy, MSE
+      flatten, softmax + cross-entropy, MSE
 - [ ] Optimizer tests: Adam and SGD steps on a known quadratic
 - [ ] Save/load round trip for every layer type
 - [ ] End-to-end smoke tests: XOR converges; a small MNIST subset reaches a minimum accuracy

@@ -35,10 +35,6 @@ void Neural_Network::AddConvolutionalLayer(int kernels, int kernel_size, int str
      _neuralLayers.push_back(std::make_unique<Convolution_Layer>(Convolution_Layer(kernels, kernel_size, stride)));
 }
 
-void Neural_Network::AddEmbeddingLayer(int unique_words_length, int output) {
-    _neuralLayers.push_back(std::make_unique<Embedding_Layer>(Embedding_Layer(Dimensions{1, 1, unique_words_length, output})));
-}
-
 void Neural_Network::AddOutputLayer(int neurons, int activation_function) {
     _neuralLayers.push_back(std::make_unique<Output_Layer>(Output_Layer(Dimensions{1, 1, 1, neurons}, 
         (Activation_Function)activation_function)));

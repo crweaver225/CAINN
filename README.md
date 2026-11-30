@@ -61,10 +61,6 @@ You can add a dropout layer to your network to help ensure a more robust trainin
 ```
 nn.add_dropout_layer(0.2)
 ```
-An embedding layer can help turn sparse input into dense vector representations that are far more effcient for the neural network to handle. Generally these are seen with natural language processing. An embedding layer can be added by passing in the number of possible inputs, and the output size of the network. The layer will be able to figure out the rest on its own when the build() function is called. 
-```
-nn.add_embedding_layer(len(input_size), 100)
-```
 or you can tell the network to save after any iteration where the loss is less than previous iterations.
 ```
 nn.save_best_automatically(True)
@@ -97,8 +93,6 @@ nn.shuffle_training_data(True)
     - add_output_layer()
 - Dropout layer
     add_dropout_layer()
-- Embedding layer
-    add_embedding_layer()
 - Flatten Layer
     add_flatten_layer()
 	

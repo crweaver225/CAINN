@@ -12,7 +12,6 @@
 #include "Output_Layer.h"
 #include "Network_Saver.h"
 #include "Flatten_Layer.h"
-#include "Embedding_Layer.h"
 #include "Convolution_Layer.h"
 #include "Maxpool_Layer.h"
 #include "Dimensions.h"
@@ -51,7 +50,6 @@ public:
     void AddMaxpoolLayer(int kernel_size, int stride);
     void AddOutputLayer(int neurons, int activation_function);
     void AddFlattenLayer();
-    void AddEmbeddingLayer(int unique_words_length, int output);
     void Build();
     void SetLearningRate(float learning_rate);
     const float* Execute(float *input);

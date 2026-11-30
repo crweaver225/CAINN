@@ -34,13 +34,6 @@ void Network_Saver::SaveNetwork(Neural_Network *neural_network, std::string &pat
             dimensions.push_back(x->_dimensions.vector());
             dropped.push_back(0.0f);
    
-        } else if (dynamic_cast<Embedding_Layer*>(x) != nullptr) {
-            network_layers.push_back(4);
-            Dimensions weight_shape = x->_weights->dimensions();
-            weights.push_back(std::vector<float>(x->_weights.get()->ReturnData() , x->_weights.get()->ReturnData() + (weight_shape.rows * weight_shape.columns)));
-            dimensions.push_back(x->_dimensions.vector());
-            dropped.push_back(0.0f);
-    
         } else if (dynamic_cast<Flatten_Layer*>(x) != nullptr) {
             network_layers.push_back(5);
             dimensions.push_back(x->_dimensions.vector());
@@ -111,8 +104,6 @@ void Network_Saver::LoadNetwork(Neural_Network *neural_network, std::string &pat
             neural_network->AddFullyConnectedLayer(neurons[layer], activation_functions[layer]);
         } else if (network_layers[layer] == 3) {
             neural_network->AddOutputLayer(neurons[layer], activation_functions[layer]);
-        } else if (network_layers[layer] == 4) {
-            neural_network->AddEmbeddingLayer(weights[1].size(), neurons[layer]);
         } else if (network_layers[layer] == 5) {
             neural_network->AddFlattenLayer();
         }   else if (network_layers[layer] == 6) {
