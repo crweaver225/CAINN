@@ -15,7 +15,7 @@ void Fully_Connected_Layer::Build(Neural_Layer const* previousLayer) {
     _previousLayer_Dimensions = previousLayer->ReturnDimensions();
     this->_weights = std::unique_ptr<Tensor>(new Tensor(_previousLayer_Dimensions.columns, _dimensions.columns));
     this->_weights->AssignRandomValues();
-    this->_bias = std::unique_ptr<float>(GenerateBiasValues(_dimensions.columns));
+    this->_bias = std::unique_ptr<float[]>(GenerateBiasValues(_dimensions.columns));
     this->_output = std::make_unique<Tensor>(Tensor(1, _dimensions.columns));
 }
 

@@ -10,7 +10,7 @@ Dropout_Layer::Dropout_Layer(Dimensions dimensions, float percentDropped) :
 void Dropout_Layer::SetBatchDimensions(int batch_size) {
     _dimensions.dimensions = batch_size;
     _previousLayer_Dimensions.dimensions = batch_size;
-    _output = std::make_unique<Tensor>(Tensor(batch_size, 1, 
+    _output = std::make_unique<Tensor>(Tensor(batch_size, _dimensions.channels, 
                                             _dimensions.rows, 
                                             _dimensions.columns
                                             ));

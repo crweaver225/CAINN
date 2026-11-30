@@ -80,7 +80,6 @@ public:
     void Maxpool(const Tensor &input, int filter_size, int stride, std::vector<unsigned int> &maxpool_indexes);
 
     void ResetTensor();
-    void UpdateTensor(float *new_tensor);
     void UpdateGradients(const Tensor &gradient, const Tensor &weights);
     void UpdateWeights(const Tensor &gradient, const Tensor &output, AdamState &adamState);
 

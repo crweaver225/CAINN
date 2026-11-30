@@ -54,8 +54,8 @@ void Network_Saver::SaveNetwork(Neural_Network *neural_network, std::string &pat
         } else if (dynamic_cast<Convolution_Layer*>(x) != nullptr) {
             Convolution_Layer *convolution_layer = dynamic_cast<Convolution_Layer*>(x);
             network_layers.push_back(7);
-            Dimensions weight_dimensions = x->_weights->dimensions();
-            weights.push_back(std::vector<float>(x->_weights.get()->ReturnData() , x->_weights.get()->ReturnData() + (weight_dimensions.rows * weight_dimensions.columns)));
+            bias.push_back(std::vector<float>(x->_bias.get(), x->_bias.get() + convolution_layer->_kernels));
+            weights.push_back(std::vector<float>(x->_weights.get()->ReturnData() , x->_weights.get()->ReturnData() + x->_weights->NumberOfElements()));
             dimensions.push_back(x->_dimensions.vector());
             dropped.push_back(0.0f);
             other_dimensions.push_back(convolution_layer->_kernels);
@@ -103,6 +103,7 @@ void Network_Saver::LoadNetwork(Neural_Network *neural_network, std::string &pat
     std::vector<float> dropped = network_json["dropped"].get<std::vector<float>>();
     std::vector<int> other_dimensions = network_json["other_dimensions"].get<std::vector<int>>();
 
+    int other_index = 0;
     for (int layer = 0; layer < network_layers.size(); layer++) {
         if (network_layers[layer] == 1) {
             neural_network->AddInputLayer(&dimensions[layer][0], dimensions[layer].size());
@@ -117,9 +118,11 @@ void Network_Saver::LoadNetwork(Neural_Network *neural_network, std::string &pat
         }   else if (network_layers[layer] == 6) {
             neural_network->AddDropoutLayer(dropped[layer]);
         } else if (network_layers[layer] == 7) {
-            neural_network->AddConvolutionalLayer(other_dimensions[0], other_dimensions[1], other_dimensions[2]);
+            neural_network->AddConvolutionalLayer(other_dimensions[other_index], other_dimensions[other_index + 1], other_dimensions[other_index + 2]);
+            other_index += 3;
         } else if (network_layers[layer] == 8) {
-            neural_network->AddMaxpoolLayer(other_dimensions[0], other_dimensions[1]);
+            neural_network->AddMaxpoolLayer(other_dimensions[other_index], other_dimensions[other_index + 1]);
+            other_index += 2;
         }
     }
     neural_network->Build();
@@ -128,12 +131,12 @@ void Network_Saver::LoadNetwork(Neural_Network *neural_network, std::string &pat
     int weight_index = 0;
     for (int layer = 0; layer < network_layers.size(); layer++) {
         if (network_layers[layer] == 2) {
-            neural_network->_neuralLayers[layer].get()->SetBias(bias[bias_index].data());
+            neural_network->_neuralLayers[layer].get()->SetBias(bias[bias_index].data(), bias[bias_index].size());
             bias_index++;
             neural_network->_neuralLayers[layer].get()->_weights.get()->SetData(weights[weight_index].data());
             weight_index++;
         } else if (network_layers[layer] == 3) {
-            neural_network->_neuralLayers[layer].get()->SetBias(bias[bias_index].data());
+            neural_network->_neuralLayers[layer].get()->SetBias(bias[bias_index].data(), bias[bias_index].size());
             neural_network->_neuralLayers[layer].get()->_weights.get()->SetData(weights[weight_index].data());
             bias_index++;
             weight_index++;
@@ -141,6 +144,8 @@ void Network_Saver::LoadNetwork(Neural_Network *neural_network, std::string &pat
             neural_network->_neuralLayers[layer].get()->_weights.get()->SetData(weights[weight_index].data());
             weight_index++;
         } else if (network_layers[layer] == 7) {
+            neural_network->_neuralLayers[layer].get()->SetBias(bias[bias_index].data(), bias[bias_index].size());
+            bias_index++;
             neural_network->_neuralLayers[layer].get()->_weights.get()->SetData(weights[weight_index].data());
             weight_index++;
         } 

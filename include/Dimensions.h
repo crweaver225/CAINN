@@ -2,6 +2,7 @@
 #ifndef Dimensions_H_
 #define Dimensions_H_
 #include <iostream>
+#include <vector>
 
 struct Dimensions {
     public:

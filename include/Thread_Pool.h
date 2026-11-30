@@ -23,16 +23,23 @@ public:
     void enqueue(F&& f, Args&&... args) {
         {
             std::unique_lock<std::mutex> lock(queueMutex);
-            tasks.emplace([f = std::forward<F>(f), ...args = std::forward<Args>(args)]() mutable {
-                if constexpr (std::is_member_function_pointer<F>::value) {
-                    std::invoke(f, std::forward<Args>(args)...);
-                } else {
-                    f(std::forward<Args>(args)...);
-                }
-            });
-            activeTasks++;
+            if (!stop) {
+                tasks.emplace([f = std::forward<F>(f), ...args = std::forward<Args>(args)]() mutable {
+                    if constexpr (std::is_member_function_pointer<F>::value) {
+                        std::invoke(f, std::forward<Args>(args)...);
+                    } else {
+                        f(std::forward<Args>(args)...);
+                    }
+                });
+                activeTasks++;
+                lock.unlock();
+                condition.notify_one();
+                return;
+            }
         }
-        condition.notify_one(); 
+        // The pool isn't running, so there are no workers to pick the task up.
+        // Run it on the calling thread instead (the lock is released, so the task may enqueue more work).
+        std::invoke(std::forward<F>(f), std::forward<Args>(args)...);
     }
 
     void wait();

@@ -31,34 +31,27 @@ writing one early, even a rough version.
 - [X] `Tanh` is in the enum but silently acts as `Pass`: implement it or remove it
 
 ### Convolution and pooling
-- [ ] Conv weight gradient with stride > 1 indexes `input[kr + oy]` instead of
+- [x] Conv weight gradient with stride > 1 indexes `input[kr + oy]` instead of
       `input[oy*stride + kr]` and writes past its buffer
-- [ ] Maxpool on non-square inputs uses rows where it should use columns
-- [ ] Dropout after a conv layer loses channels (`SetBatchDimensions` forces channels to 1)
-
-### Embedding layer
-- [ ] Gradient index is wrong for every sample after the first in a batch
-- [ ] Forward/backward loop over the full batch, not the active one
-- [ ] Plain SGD update with no division by batch size (make it consistent with the other layers)
-- [ ] Token 0 is hard-wired as padding: make it explicit or configurable
+- [x] Maxpool on non-square inputs uses rows where it should use columns
+- [X] Dropout after a conv layer loses channels (`SetBatchDimensions` forces channels to 1)
 
 ### Save / load (Network_Saver)
-- [ ] Conv weights save only k×k of the kernels×channels×k×k values
-- [ ] Layer parameters load from fixed indices; conv followed by maxpool reloads wrongly
+- [X] Conv weights save only k×k of the kernels×channels×k×k values
+- [X] Layer parameters load from fixed indices; conv followed by maxpool reloads wrongly
       (use a running index)
-- [ ] Conv bias and output bias aren't saved
-- [ ] Embedding loads with the wrong index and the wrong size
+- [X] Conv bias and output bias aren't saved
 
 ### Memory and undefined behaviour
-- [ ] `Tensor` copy and move assignment leak the old buffer
-- [ ] `std::unique_ptr<float>` holding `new float[]` (bias, input arrays, batch pointer arrays):
+- [X] `Tensor` copy and move assignment leak the old buffer
+- [X] `std::unique_ptr<float>` holding `new float[]` (bias, input arrays, batch pointer arrays):
       switch to `std::unique_ptr<float[]>`
-- [ ] `memset` on the batch pointer arrays uses `sizeof(float)` instead of `sizeof(float*)`
-- [ ] `Tensor::UpdateTensor` leaves channels out of its copy size
-- [ ] Softmax starts its max at `-infinity`, which `-ffast-math` assumes never happens
-- [ ] Thread pool silently skips work queued while stopped: add an assert
-- [ ] `Dimensions.h` uses `std::vector` without including `<vector>`
-- [ ] Python `__del__` doesn't free the C++ object
+- [X] `memset` on the batch pointer arrays uses `sizeof(float)` instead of `sizeof(float*)`
+- [X] `Tensor::UpdateTensor` leaves channels out of its copy size
+- [X] Softmax starts its max at `-infinity`, which `-ffast-math` assumes never happens
+- [X] Thread pool silently skips work queued while stopped: add an assert
+- [X] `Dimensions.h` uses `std::vector` without including `<vector>`
+- [X] Python `__del__` doesn't free the C++ object
 
 ### Done when
 - [ ] The project builds and trains cleanly under `-fsanitize=address,undefined`

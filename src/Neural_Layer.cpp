@@ -25,9 +25,9 @@ float* Neural_Layer::GenerateBiasValues(int size) {
     return bias_layer;
 }
 
-void Neural_Layer::SetBias(float *data) {
-    float * new_bias = new float[_dimensions.columns];
-    for (int b = 0; b < _dimensions.columns; b++) {
+void Neural_Layer::SetBias(const float *data, size_t size) {
+    float * new_bias = new float[size];
+    for (size_t b = 0; b < size; b++) {
         new_bias[b] = data[b];
     }
     this->_bias.reset(new_bias);

@@ -25,7 +25,7 @@ void Convolution_Layer::Build(Neural_Layer const* previousLayer) {
     _weights = std::unique_ptr<Tensor>(new Tensor(output_depth, _previousLayer_Dimensions.channels, _kernel_size, _kernel_size));
     _weights->AssignRandomValues();
 
-    _bias = std::unique_ptr<float>(GenerateBiasValues(output_depth));
+    _bias = std::unique_ptr<float[]>(GenerateBiasValues(output_depth));
 
     _output = std::make_unique<Tensor>(Tensor(output_depth, output_rows, output_columns));
 }

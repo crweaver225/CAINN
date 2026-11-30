@@ -36,8 +36,11 @@ lib = ctypes.cdll.LoadLibrary('./build/libNeural_Network.so')
 class Neural_Network(object):
     
     def __init__(self):
-        lib.Neural_Network_new.argtypes = [ctypes.c_void_p]
+        lib.Neural_Network_new.argtypes = []
         lib.Neural_Network_new.restype = ctypes.c_void_p
+
+        lib.Neural_Network_delete.argtypes = [ctypes.c_void_p]
+        lib.Neural_Network_delete.restype = None
 
         lib.Neural_Network_build.argtypes = [ctypes.c_void_p]
         lib.Neural_Network_build.restype = ctypes.c_void_p
@@ -104,10 +107,12 @@ class Neural_Network(object):
         lib.Neural_Network_add_maxpool_layer.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int]
         lib.Neural_Network_add_maxpool_layer.restype = ctypes.c_void_p
 
-        self.obj = lib.Neural_Network_new(1)
+        self.obj = lib.Neural_Network_new()
 
     def __del__(self):
-        del self.obj
+        if getattr(self, 'obj', None):
+            lib.Neural_Network_delete(self.obj)
+            self.obj = None
 
     def setLearningRate(self, learning_rate):
         lib.Neural_Network_set_learning_rate(self.obj, learning_rate)

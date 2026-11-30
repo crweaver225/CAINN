@@ -9,7 +9,7 @@ void Input_layer::PrintMetaData() {
 void Input_layer::Build(Neural_Layer const *previousLayer) {
     _previousLayer_Dimensions = previousLayer->ReturnDimensions();
     _output = std::make_unique<Tensor>(Tensor(_dimensions.channels, _dimensions.rows,_dimensions.columns));
-    _inputArray = std::unique_ptr<float>(new float[_dimensions.channels * _dimensions.rows * _dimensions.columns]);
+    _inputArray = std::unique_ptr<float[]>(new float[_dimensions.channels * _dimensions.rows * _dimensions.columns]);
 }
 
 Tensor const* Input_layer::ForwardPropogate(Tensor const* input) {
@@ -37,5 +37,5 @@ void Input_layer::SetBatchDimensions(int batch_size) {
     _dimensions.dimensions = batch_size;
     _previousLayer_Dimensions.dimensions = batch_size;
     _output = std::make_unique<Tensor>(Tensor(batch_size, _dimensions.channels, _dimensions.rows, _dimensions.columns));
-    _inputArray = std::unique_ptr<float>(new float[batch_size * _dimensions.channels * _dimensions.rows * _dimensions.columns]);
+    _inputArray = std::unique_ptr<float[]>(new float[batch_size * _dimensions.channels * _dimensions.rows * _dimensions.columns]);
 }

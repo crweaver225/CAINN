@@ -51,9 +51,17 @@ void Activation_Functions::leaky_relu(float* x, float *bias, int location, int s
 }
 
 void Activation_Functions::softmax(float* x, float *bias, int location, int size) {
-    float max_value = -std::numeric_limits<float>::infinity();
+    if (size <= 0) {
+        return;
+    }
 
     for (int i = 0; i < size; i++) {
+        x[location + i] += bias[i];
+    }
+
+    float max_value = x[location];
+
+    for (int i = 1; i < size; i++) {
         max_value = std::max(max_value, x[location + i]);
     }
 
@@ -68,7 +76,11 @@ void Activation_Functions::softmax(float* x, float *bias, int location, int size
     }
 }
  
-void Activation_Functions::pass(float* x, float *bias, int location, int size) { }
+void Activation_Functions::pass(float* x, float *bias, int location, int size) {
+    for (int i = 0; i < size; i++) {
+        x[location + i] += bias[i];
+    }
+}
 
 void Activation_Functions::sigmoid_d(float* output, float* derivative, int size) {
     for (int i = 0; i < size; i++) {

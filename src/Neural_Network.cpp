@@ -142,8 +142,8 @@ void Neural_Network::Train(float **input, float **targets, int batch_size, int e
             <<input_size
             <<std::endl;
 
-    std::unique_ptr<float*> batch_input = std::unique_ptr<float*>(new float*[batch_size]);
-    std::unique_ptr<float*> batch_target = std::unique_ptr<float*>(new float*[batch_size]);
+    std::unique_ptr<float*[]> batch_input = std::make_unique<float*[]>(batch_size);
+    std::unique_ptr<float*[]> batch_target = std::make_unique<float*[]>(batch_size);
 
     for (int epoch = 0; epoch < epochs; ++epoch) {
 
@@ -154,8 +154,8 @@ void Neural_Network::Train(float **input, float **targets, int batch_size, int e
                 final_batch_size = input_size - inputs_for_batch;
             }
 
-            memset(batch_input.get(), 0.0f, batch_size * sizeof(float));
-            memset(batch_target.get(), 0.0f, batch_size * sizeof(float));
+            memset(batch_input.get(), 0, batch_size * sizeof(float*));
+            memset(batch_target.get(), 0, batch_size * sizeof(float*));
 
             for (int b = 0; b < final_batch_size; ++b) {
                 batch_input.get()[b] = input[inputs_for_batch + b];

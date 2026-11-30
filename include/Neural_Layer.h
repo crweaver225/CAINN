@@ -15,13 +15,13 @@ class Neural_Layer {
 
 private:
     friend class Network_Saver;
-    void SetBias(float *data);
+    void SetBias(const float *data, size_t size);
 protected:
 
     std::unique_ptr<Tensor> _weights;
     std::unique_ptr<Tensor> _gradient;
     std::unique_ptr<Tensor> _output;
-    std::unique_ptr<float> _bias;
+    std::unique_ptr<float[]> _bias;
 
     Tensor const* _input;
 

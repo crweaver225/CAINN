@@ -17,7 +17,7 @@ extern "C" {
   void Neural_Network_set_learning_rate(Neural_Network* neural_network, float learning_rate) {return neural_network->SetLearningRate(learning_rate);}
   void Neural_Network_build(Neural_Network* neural_nerwork) {return neural_nerwork->Build();}
   void Neural_Network_add_input_layer(Neural_Network* neural_nerwork, int* dimension, int size) {return neural_nerwork->AddInputLayer(dimension, size);}
-    void Neural_Network_add_convolutional_layer(Neural_Network* neural_nerwork, int kernels, int kernel_size, int stride) {return neural_nerwork->AddConvolutionalLayer(kernels, kernel_size, stride);}
+  void Neural_Network_add_convolutional_layer(Neural_Network* neural_nerwork, int kernels, int kernel_size, int stride) {return neural_nerwork->AddConvolutionalLayer(kernels, kernel_size, stride);}
   void Neural_Network_add_maxpool_layer(Neural_Network* neural_nerwork, int kernel_size, int stride) {return neural_nerwork->AddMaxpoolLayer(kernel_size, stride);}
   void Neural_Network_add_fully_connected_layer(Neural_Network* neural_nerwork, int neurons, int activation_function) {return neural_nerwork->AddFullyConnectedLayer(neurons, activation_function);}
   void Neural_Network_add_dropout_layer(Neural_Network* neural_network, float dropped) {return neural_network->AddDropoutLayer(dropped);}
@@ -25,6 +25,7 @@ extern "C" {
   void Neural_Network_add_embedding_layer(Neural_Network* neural_network, int unique_words_length, int output) {return neural_network->AddEmbeddingLayer(unique_words_length, output);}
   void Neural_Network_add_output_layer(Neural_Network* neural_nerwork, int neurons, int activation_function) {return neural_nerwork->AddOutputLayer(neurons, activation_function);}
   const float * Neural_Network_execute(Neural_Network* neural_nerwork, float* input) {return neural_nerwork->Execute(input);}
+  void Neural_Network_delete(Neural_Network* neural_network) { delete neural_network; }
   void Neural_Network_train(Neural_Network* neural_nerwork, float **input, float **targets, int batch_size, int epochs, int loss_function, int input_size) {return neural_nerwork->Train(input,targets,batch_size,epochs,loss_function,input_size);}
 #ifdef __cplusplus
 }

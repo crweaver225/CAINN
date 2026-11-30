@@ -2,7 +2,7 @@
 
 class Input_layer: public Neural_Layer {
 private:
-    std::unique_ptr<float> _inputArray;
+    std::unique_ptr<float[]> _inputArray;
 public:
     Input_layer(Dimensions dimensions);
     ~Input_layer() = default;

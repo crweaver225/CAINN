@@ -9,7 +9,7 @@ void Output_Layer::Build(Neural_Layer const* previousLayer) {
                                                     _dimensions.columns
                                                     ));
     this->_weights->AssignRandomValues();
-    this->_bias = std::unique_ptr<float>(new float[_dimensions.columns]);
+    this->_bias = std::unique_ptr<float[]>(new float[_dimensions.columns]);
     memset(_bias.get(), 0.0f, _dimensions.columns * sizeof(float));
     _output = std::make_unique<Tensor>(Tensor(
                                         _dimensions.dimensions, 

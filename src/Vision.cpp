@@ -195,42 +195,35 @@ void Vision::InnerUpdateKernel(const Tensor &input, Tensor &kernel, const Tensor
 
                 int input_chanel_idx = input_batch_idz + (input_channel * input_rows_size * input_columns_size);
                 int kernel_channel_idx = kernel_idx + (input_channel * kernel_dimensions.rows * kernel_dimensions.columns);
-                int start_gradient_row = 0;
 
-                while (start_gradient_row + gradient_row_size <=  input_rows_size) {
+                for (int kernel_row = 0; kernel_row < kernel_dimensions.rows; kernel_row++) {
 
-                    int start_gradient_column = 0;
-                    int kernel_row_idx = kernel_channel_idx + (start_gradient_row  * kernel_dimensions.columns);
-                    int kernel_column_idx = 0;
-    
-                    while (start_gradient_column + gradient_column_size <= input_columns_size) {
+                    int kernel_row_idx = kernel_channel_idx + (kernel_row * kernel_dimensions.columns);
+
+                    for (int kernel_column = 0; kernel_column < kernel_dimensions.columns; kernel_column++) {
 
                         float sum = 0.0f;
-                    
+
                         for (int gradient_row = 0; gradient_row < gradient_row_size; gradient_row++) {
-                     
+
                             int gradient_row_idx = gradient_channel_idx + (gradient_row * gradient_column_size);
-                            int input_row_idx = input_chanel_idx + ((start_gradient_row + gradient_row) * input_columns_size);
-                        
+                            int input_row_idx = input_chanel_idx + ((gradient_row * stride + kernel_row) * input_columns_size);
+
                             for (int gradient_column = 0; gradient_column < gradient_column_size; gradient_column ++) {
 
                                 int gradient_column_idx = gradient_row_idx + gradient_column;
-                                int input_column_idx = input_row_idx + start_gradient_column + gradient_column;
+                                int input_column_idx = input_row_idx + (gradient_column * stride + kernel_column);
 
                                 sum += gradient_data[gradient_column_idx] * input_data[input_column_idx];
-                            
+
                             }
                         }
                         {
                             auto lock = std::unique_lock<std::mutex>{backward_mutex};
 
-                            adamState.gradientAccumulation[kernel_row_idx + kernel_column_idx] += sum / active_dimensions;;
-
-                            start_gradient_column += stride;
-                            kernel_column_idx++;
+                            adamState.gradientAccumulation[kernel_row_idx + kernel_column] += sum / active_dimensions;
                         }
                     }
-                    start_gradient_row += stride;
                 }
             }
         }
@@ -395,7 +388,7 @@ void Vision::InnerFindMax(const Tensor &input, Tensor &output, int filter_size, 
 
                     for (int kernel_row = 0; kernel_row < filter_size; kernel_row++) {
 
-                        int input_row_idx = input_channel_idx + ((kernel_row + start_row) * input_rows_size);
+                        int input_row_idx = input_channel_idx + ((kernel_row + start_row) * input_columns_size);
 
                         for (int kernel_column = 0; kernel_column < filter_size; kernel_column++) {
 

@@ -61,7 +61,6 @@ Tensor::Tensor(const Tensor &otherTensor) noexcept :
     _rows(otherTensor._rows),
     _columns(otherTensor._columns),
     _channels(otherTensor._channels) {
-         
     _tensor = new float[_dimensions * _channels * _rows * _columns];
     std::memcpy(this->_tensor, otherTensor.ReturnData(), _dimensions * _channels * _rows * _columns * sizeof(float));
 }
@@ -73,6 +72,7 @@ Tensor& Tensor::operator = (const Tensor &otherTensor) noexcept  {
     this->_rows = otherTensor._rows;
     this->_columns = otherTensor._columns;
     this->_channels = otherTensor._channels;
+    delete [] _tensor;
     this->_tensor = new float[_dimensions * _channels * _rows * _columns];
     std::memcpy(this->_tensor, otherTensor._tensor, _dimensions * _channels * _rows * _columns * sizeof(float));
     return *this;
@@ -97,6 +97,7 @@ Tensor& Tensor::operator = (Tensor &&otherTensor) noexcept   {
     this->_rows = otherTensor._rows;
     this->_columns = otherTensor._columns;
     this->_channels = otherTensor._channels;
+    delete [] _tensor;
     this->_tensor = otherTensor._tensor;
     otherTensor._tensor = nullptr;
 
@@ -394,10 +395,6 @@ const float Tensor::SumTheSquares() const {
     const float l2_value = (0.001f * finalValue) / (_dimensions * _channels * _rows * _columns);
 
     return l2_value;
-}
-
-void Tensor::UpdateTensor(float *new_tensor) {
-    std::memcpy(this->_tensor, new_tensor, _dimensions * _rows * _columns * sizeof(float));
 }
 
 void Tensor::Print() const {
