@@ -51,7 +51,6 @@ public:
     Neural_Layer& operator=(Neural_Layer &&neural_layer) noexcept = default;
     
     const Dimensions ReturnDimensions() const;
-    const float ReturnL2() const;
 
     virtual void Build(Neural_Layer const* previousLayer) = 0;
     virtual Tensor const* ForwardPropogate(Tensor const* input) = 0;

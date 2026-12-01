@@ -26,13 +26,11 @@ private:
     
     void Backpropogate();
     void ClearGradients();
-    const float CalculateL2() const;
     void ShuffleTrainingData(float **input, float **targets, int input_size);
     bool _saveIfBest = false;
     bool _stopAutomatically = false;
     bool _shuffleDataPerEpoch = false;
     float _bestLoss;
-    bool _applyL2Regularization = false;
     int _printLossEveryIterations = 1;
     std::string _filePath;
 
@@ -63,7 +61,6 @@ public:
     void SetFilepath(const char* path);
     void SetPrintLossEverIterations(int iteration);
     void SetShuffleDataFlag(bool activate);
-    void TurnOnRegularization(bool activate);
 };
 
 #endif /* NEURAL_NETWORK_H_ */

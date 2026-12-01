@@ -65,7 +65,6 @@ public:
     void AssignRandomValues();
 
     const float *ReturnData() const;
-    const float SumTheSquares() const;
 
     float valueAt(int dimension, int channel, int row, int col) const;
 

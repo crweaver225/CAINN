@@ -95,9 +95,6 @@ class Neural_Network(object):
         lib.Neural_Network_shuffle_training_date_per_epoch.argtypes = [ctypes.c_void_p, ctypes.c_bool]
         lib.Neural_Network_shuffle_training_date_per_epoch.restype = ctypes.c_void_p
 
-        lib.Neural_Network_apply_l2_regularization.argtypes = [ctypes.c_void_p, ctypes.c_bool]
-        lib.Neural_Network_apply_l2_regularization.restype = ctypes.c_void_p
-
         lib.Neural_Network_add_convolutional_layer.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int]
         lib.Neural_Network_add_convolutional_layer.restype = ctypes.c_void_p
 
@@ -172,9 +169,6 @@ class Neural_Network(object):
 
     def save_best_automatically(self, activate):
         lib.Neural_Network_save_best_automatically(self.obj, activate)
-
-    def turn_on_l2_regularization(self, activate):
-        lib.Neural_Network_apply_l2_regularization(self.obj, activate)
 
     def stop_training_automatically(self, activate):
         lib.Neural_Network_stop_training_automatically(self.obj, activate)

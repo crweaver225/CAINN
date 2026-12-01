@@ -79,10 +79,6 @@ void Neural_Layer::SetBatchDimensions(int batch_size) {
     _output = std::make_unique<Tensor>(batch_size, _output->NumberOfChannels(), _output->NumberOfRows(), _dimensions.columns);
 }
 
-const float Neural_Layer::ReturnL2() const {
-    return _weights.get()->SumTheSquares();
-}
-
 void Neural_Layer::ClearGradient() {
     _gradient.get()->ResetTensor();
 }

@@ -54,10 +54,6 @@ void Neural_Network::SaveNetwork() {
     network_saver.SaveNetwork(this, this->_filePath);
  }
 
- void Neural_Network::TurnOnRegularization(bool activate) {
-    _applyL2Regularization = activate;
- }
-
 void Neural_Network::LoadNetwork(size_t len, const char* path) {
     std::string path_str(path);
     Network_Saver network_saver;
@@ -243,12 +239,4 @@ void Neural_Network::ClearGradients() {
     for (int i = _neuralLayers.size() - 1; i > 0; --i) {
         _neuralLayers[i].get()->ClearGradient();
     }
-}    
-
-const float Neural_Network::CalculateL2() const {
-    float l2_value = 0.0f;
-    for (int i = _neuralLayers.size() - 1; i > 0; i--) {
-        l2_value += _neuralLayers[i]->ReturnL2();
-    }
-    return l2_value;
 }

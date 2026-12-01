@@ -118,7 +118,7 @@ layers (Phase 5). The test suite protects every change.
 - [ ] Rework save/load around the parameter list so new layers need no special saver code
 
 ### Cleanup
-- [ ] Remove dead code: the L2 flag (or implement it), `clipData`, `ShuffleTrainingDataPerEpoch`
+- [ ] Remove dead code: `clipData`, `ShuffleTrainingDataPerEpoch`
 - [ ] Fisher–Yates shuffle (the current swap chain isn't uniform and never moves the last element)
 - [ ] Python bindings: pass one contiguous buffer plus a stride, not ctypes arrays built element
       by element; remove the extra copies in `AddInputInBatches` / `SetData`

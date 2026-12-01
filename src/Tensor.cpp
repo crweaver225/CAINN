@@ -386,17 +386,6 @@ void Tensor::AssignRandomValues() {
     }
 }
 
-const float Tensor::SumTheSquares() const {
-    float finalValue = 0.0f;
-    const int number_of_elements = _dimensions * _channels * _rows * _columns;
-    for (int i = 0; i < number_of_elements; i++) {
-        finalValue += std::pow(_tensor[i],2);
-    }
-    const float l2_value = (0.001f * finalValue) / (_dimensions * _channels * _rows * _columns);
-
-    return l2_value;
-}
-
 void Tensor::Print() const {
     std::cout<<std::endl;
     for (int d = 0; d < _activeDimensions; ++d) {
